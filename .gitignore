@@ -1,15 +1,32 @@
-### IntelliJ IDEA ###
-.idea/
-*.iws
-*.iml
-*.ipr
+# Gradle
+.gradle/
+**/.gradle/
+build/
+**/build/
+
+# Java build output
+*.class
 out/
 
-### Gradle / Maven ###
-.gradle/
-build/
-target/
+# IntelliJ IDEA
+.idea/
+*.iml
 
-### Spring Boot ###
-HELP.md
-bin/
+# Logs
+*.log
+log/
+logs/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.private.env.json
+application-local.properties
+application-*.local.properties
+application-secret.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
