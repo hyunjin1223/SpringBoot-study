@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace는 MemberMapper 인터페이스의 패키지와 클래스 이름과 일치해야 한다. -->
+<mapper namespace="com.example.demo.mapper.MemberMapper">
+    <!-- SQL 결과 컬럼을 Member 객체의 필드에 매핑한다. -->
+    <resultMap id="memberResult" type="com.example.demo.model.Member">
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+        <result column="age" property="age"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="memberResult">
+        SELECT * FROM member
+    </select>
+
+    <select id="selectById">
+        SELECT * FROM member WHERE id=#{id}
+    </select>
+
+    <select id="selectByEmail">
+        SELECT * FROM member WHERE email=#{email}
+    </select>
+
+    <select id="selectAllOrderByAgeAsc">
+        SELECT * FROM member ORDER BY age ASC
+    </select>
+
+    <!-- #{ }는 값 바인딩에 사용한다. ${ }는 SQL 문자열에 직접 치환되므로 외부 입력을 그대로 넣으면 SQL Injection 위험이 있다. -->
+    <select id="selectAllOrderBy">
+        SELECT * FROM member ORDER BY ${order} ${dir}
+    </select>
+
+    <!-- 외부 입력을 그대로 치환하지 않고 허용된 정렬 기준만 선택하는 방식의 예시 -->
+    <!--
+    <select id="selectAllOrderBy" parameterType="map" resultType="Member">
+        SELECT * FROM member
+        <choose>
+            <when test="order == 'id'"> ORDER BY id </when>
+            <when test="order == 'name'"> ORDER BY name </when>
+            <when test="order == 'age'"> ORDER BY age </when>
+            <otherwise> ORDER BY id </otherwise>
+        </choose>
+        <if test="dir == 'desc'"> DESC </if>
+        <if test="dir == 'asc'"> ASC </if>
+    </select>
+    -->
+
+    <select id="selectAllCount">
+        SELECT COUNT(*) FROM member
+    </select>
+
+    <select id="selectByNameLike">
+        SELECT * FROM member WHERE name LIKE #{name}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="member.id" keyColumn="id">
+        INSERT INTO member(name, email, age) VALUES(#{member.name}, #{member.email}, #{member.age})
+    </insert>
+
+    <update id="update">
+        UPDATE member SET name=#{member.name}, email=#{member.email}, age=#{member.age} WHERE id=#{member.id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM member WHERE id=#{member.id}
+    </delete>
+
+    <delete id="deleteById">
+        DELETE FROM member WHERE id=#{id}
+    </delete>
+
+    <delete id="deleteAll">
+        DELETE FROM member
+    </delete>
+</mapper>
